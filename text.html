@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رحمة ❤ نبض قلبي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700&family=Reem+Kufi:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --pink:#ff5fa2;
+    --pink-soft:#ffb3d9;
+    --deep:#12041f;
+    --mx:0px; --my:0px;
+  }
+  html,body{scroll-behavior:smooth}
+  body{
+    background:
+      radial-gradient(circle at 50% -10%, #3a0f4d 0%, #1a0629 35%, #0a0212 70%, #04010a 100%);
+    color:#fff;
+    font-family:'Cairo',sans-serif;
+    overflow-x:hidden;
+    min-height:100vh;
+    position:relative;
+  }
+
+  /* ============ الخلفية ============ */
+  .bg-glow{
+    position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(255,95,162,.18), transparent 45%),
+      radial-gradient(circle at 80% 60%, rgba(150,80,255,.16), transparent 45%),
+      radial-gradient(circle at 50% 90%, rgba(255,120,190,.12), transparent 50%);
+    animation:breathe 12s ease-in-out infinite;
+  }
+  @keyframes breathe{
+    0%,100%{opacity:.75; transform:scale(1)}
+    50%{opacity:1; transform:scale(1.08)}
+  }
+
+  .stars{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:
+      radial-gradient(1.6px 1.6px at 12% 18%, #fff, transparent),
+      radial-gradient(1.4px 1.4px at 28% 62%, #ffd6ec, transparent),
+      radial-gradient(2px 2px at 45% 12%, #fff, transparent),
+      radial-gradient(1.3px 1.3px at 62% 78%, #ffc2e4, transparent),
+      radial-gradient(1.8px 1.8px at 78% 28%, #fff, transparent),
+      radial-gradient(1.4px 1.4px at 88% 68%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 35% 88%, #ffd6ec, transparent),
+      radial-gradient(1.2px 1.2px at 70% 45%, #fff, transparent),
+      radial-gradient(1.7px 1.7px at 8% 72%, #fff, transparent),
+      radial-gradient(1.3px 1.3px at 92% 12%, #ffc2e4, transparent);
+    animation:twinkle 5s ease-in-out infinite alternate;
+    opacity:.85;
+  }
+  @keyframes twinkle{ from{opacity:.35} to{opacity:.95} }
+
+  /* ============ الطبقات العائمة ============ */
+  #butterfly-layer{
+    position:fixed;inset:0;z-index:3;pointer-events:none;
+    perspective:1200px;
+  }
+  #word-layer{
+    position:fixed;inset:0;z-index:1;pointer-events:none;
+    perspective:900px;
+  }
+
+  /* ============ الفراشات ثلاثية الأبعاد ============ */
+  .bf{
+    position:absolute;left:0;top:0;
+    width:70px;height:50px;
+    perspective:400px;
+    will-change:transform;
+    pointer-events:none;
+  }
+  .bf .wing{
+    position:absolute;top:0;
+    width:50%;height:100%;
+    background:radial-gradient(circle at 35% 30%,
+      var(--c1) 0%, var(--c2) 55%, var(--c3) 100%);
+    box-shadow:
+      0 0 16px var(--c2),
+      inset 0 0 12px rgba(255,255,255,.6);
+    border-radius: 78% 22% 68% 32% / 66% 66% 34% 34%;
+    backface-visibility:visible;
+  }
+  .bf .left{
+    right:50%;
+    transform-origin:100% 50%;
+    animation:flapL .22s ease-in-out infinite alternate;
+  }
+  .bf .right{
+    left:50%;
+    transform-origin:0% 50%;
+    animation:flapR .22s ease-in-out infinite alternate;
+  }
+  @keyframes flapL{ from{transform:rotateY(6deg)}  to{transform:rotateY(-68deg)} }
+  @keyframes flapR{ from{transform:rotateY(-6deg)} to{transform:rotateY(68deg)} }
+
+  .bf .body{
+    position:absolute;left:50%;top:10%;
+    width:5px;height:80%;
+    transform:translateX(-50%);
+    border-radius:4px;
+    background:linear-gradient(180deg,#fff,#ffd0e8 60%,#ff8fc4);
+    box-shadow:0 0 10px #fff;
+  }
+  .bf .antenna{
+    position:absolute;top:-8px;left:50%;
+    width:2px;height:10px;background:#ffd0e8;
+    transform-origin:bottom center;border-radius:2px;
+  }
+  .bf .antenna.a1{transform:translateX(-50%) rotate(-22deg)}
+  .bf .antenna.a2{transform:translateX(-50%) rotate(22deg)}
+
+  /* ============ الكلمات الطائرة ============ */
+  .word{
+    position:absolute;
+    font-family:'Amiri',serif;
+    font-weight:700;
+    color:rgba(255,190,225,.55);
+    text-shadow:0 0 18px rgba(255,95,162,.85), 0 0 40px rgba(255,95,162,.4);
+    white-space:nowrap;
+    transform-style:preserve-3d;
+    animation:floatWord 14s ease-in-out infinite;
+    will-change:transform,opacity;
+  }
+  @keyframes floatWord{
+    0%,100%{ transform:translate3d(0,0,0) rotateY(0deg) rotateX(0deg); opacity:.10 }
+    25%    { transform:translate3d(14px,-30px,40px) rotateY(22deg) rotateX(8deg); opacity:.42 }
+    50%    { transform:translate3d(0,-58px,70px) rotateY(0deg) rotateX(-6deg); opacity:.6 }
+    75%    { transform:translate3d(-14px,-28px,30px) rotateY(-22deg) rotateX(6deg); opacity:.38 }
+  }
+
+  /* ============ المحتوى ============ */
+  main, header, footer{position:relative;z-index:5}
+
+  .hero{
+    min-height:100vh;
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    text-align:center;
+    padding:40px 20px 80px;
+    perspective:1000px;
+  }
+  .kicker{
+    font-family:'Cairo',sans-serif;
+    font-size:clamp(.85rem,2.2vw,1.15rem);
+    letter-spacing:.5px;
+    color:#ffb3d9;
+    opacity:.9;
+    margin-bottom:10px;
+    text-shadow:0 0 20px rgba(255,95,162,.7);
+  }
+
+  .title-wrap{
+    transform:translate3d(var(--mx), var(--my), 0);
+    transition:transform .25s ease-out;
+    transform-style:preserve-3d;
+    margin:6px 0 4px;
+  }
+
+  .title{
+    font-family:'Amiri',serif;
+    font-weight:700;
+    font-size:clamp(4.2rem, 20vw, 15rem);
+    line-height:1;
+    background:linear-gradient(180deg,#ffffff 0%,#ffe3f1 25%,#ff8fc4 55%,#ff3d8f 78%,#8e0049 100%);
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent;
+    filter:
+      drop-shadow(2px 2px 0 rgba(180,0,90,.85))
+      drop-shadow(5px 5px 0 rgba(130,0,65,.75))
+      drop-shadow(9px 9px 0 rgba(85,0,45,.6))
+      drop-shadow(0 0 45px rgba(255,90,160,.85))
+      drop-shadow(0 0 90px rgba(255,60,140,.5));
+    animation:sway 7s ease-in-out infinite;
+    transform-style:preserve-3d;
+  }
+  @keyframes sway{
+    0%,100%{ transform:rotateY(-11deg) rotateX(6deg) translateZ(0) }
+    50%    { transform:rotateY(11deg)  rotateX(-6deg) translateZ(35px) }
+  }
+
+  .sub{
+    font-family:'Amiri',serif;
+    font-size:clamp(1.05rem,3vw,1.7rem);
+    color:#ffd9ec;
+    margin-top:18px;
+    text-shadow:0 0 22px rgba(255,95,162,.8);
+    line-height:1.9;
+  }
+  .sub small{display:block;font-size:.7em;opacity:.7;margin-top:8px;font-family:'Cairo',sans-serif}
+
+  .scroll-hint{
+    margin-top:52px;
+    font-size:1.7rem;color:#ffb3d9;
+    animation:bounce 1.9s ease-in-out infinite;
+    text-shadow:0 0 20px rgba(255,95,162,.9);
+  }
+  @keyframes bounce{
+    0%,100%{transform:translateY(0);opacity:.45}
+    50%{transform:translateY(14px);opacity:1}
+  }
+
+  /* ============ الأقسام ============ */
+  section{padding:60px 20px;max-width:1000px;margin:0 auto}
+
+  .poem-card{
+    background:linear-gradient(145deg, rgba(255,255,255,.07), rgba(255,95,162,.05));
+    border:1px solid rgba(255,140,200,.28);
+    border-radius:26px;
+    padding:clamp(24px,4vw,46px);
+    margin:0 auto 34px;
+    text-align:center;
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    box-shadow:
+      0 20px 60px rgba(0,0,0,.45),
+      inset 0 1px 0 rgba(255,255,255,.18),
+      0 0 0 1px rgba(255,95,162,.08),
+      0 0 60px rgba(255,95,162,.15);
+    position:relative;
+    overflow:hidden;
+  }
+  .poem-card::before{
+    content:"❦";
+    position:absolute;top:-14px;right:22px;
+    font-size:3rem;color:rgba(255,95,162,.18);
+  }
+  .poem-card p{
+    font-family:'Amiri',serif;
+    font-size:clamp(1.15rem,3.1vw,1.85rem);
+    line-height:2.15;
+    color:#ffeaf5;
+    text-shadow:0 0 26px rgba(255,95,162,.45);
+  }
+  .poem-card p span{
+    display:block;
+    color:#ff9ecb;
+    font-size:.78em;
+    margin-top:14px;
+    opacity:.9;
+  }
+
+  .section-title{
+    font-family:'Reem Kufi',sans-serif;
+    text-align:center;
+    font-size:clamp(1.6rem,5vw,2.6rem);
+    margin-bottom:44px;
+    color:#fff;
+    background:linear-gradient(180deg,#fff,#ff8fc4);
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 0 25px rgba(255,95,162,.8));
+  }
+
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:20px;
+  }
+  .card{
+    background:linear-gradient(160deg, rgba(255,255,255,.09), rgba(255,95,162,.04));
+    border:1px solid rgba(255,140,200,.25);
+    border-radius:22px;
+    padding:30px 18px;
+    text-align:center;
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    box-shadow:0 14px 40px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.15);
+    transition:transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s, border-color .45s;
+    transform-style:preserve-3d;
+  }
+  .card:hover{
+    transform:translateY(-12px) rotateX(8deg) rotateY(-6deg) scale(1.04);
+    box-shadow:0 26px 70px rgba(255,95,162,.35), inset 0 1px 0 rgba(255,255,255,.25);
+    border-color:rgba(255,140,200,.7);
+  }
+  .card .icon{font-size:2.2rem;display:block;margin-bottom:12px;filter:drop-shadow(0 0 16px rgba(255,95,162,.9))}
+  .card h3{font-family:'Reem Kufi',sans-serif;font-size:1.15rem;margin-bottom:8px;color:#ffd9ec}
+  .card p{font-family:'Amiri',serif;font-size:1rem;opacity:.8;line-height:1.8;color:#fff}
+
+  /* ============ الخاتمة ============ */
+  .finale{
+    text-align:center;
+    padding:90px 20px 60px;
+    perspective:900px;
+  }
+  .big-love{
+    font-family:'Amiri',serif;
+    font-weight:700;
+    font-size:clamp(2.6rem,11vw,7rem);
+    line-height:1.3;
+    background:linear-gradient(180deg,#fff 0%,#ffd0e8 35%,#ff3d8f 75%,#8e0049 100%);
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent;
+    filter:
+      drop-shadow(2px 2px 0 rgba(180,0,90,.8))
+      drop-shadow(6px 6px 0 rgba(110,0,55,.6))
+      drop-shadow(0 0 50px rgba(255,90,160,.9));
+    animation:pulseLove 3.4s ease-in-out infinite;
+  }
+  @keyframes pulseLove{
+    0%,100%{transform:scale(1) rotateY(0deg)}
+    50%    {transform:scale(1.05) rotateY(6deg)}
+  }
+  .finale p{
+    font-family:'Amiri',serif;
+    font-size:clamp(1.05rem,3vw,1.6rem);
+    color:#ffd9ec;
+    margin-top:26px;
+    line-height:2.1;
+    text-shadow:0 0 24px rgba(255,95,162,.6);
+  }
+
+  footer{
+    text-align:center;
+    padding:40px 20px 60px;
+    font-size:.85rem;
+    color:rgba(255,200,230,.55);
+    letter-spacing:.5px;
+  }
+
+  /* ============ القلوب المتطايرة ============ */
+  .heart{
+    position:fixed;bottom:-40px;z-index:2;
+    pointer-events:none;
+    color:#ff5fa2;
+    filter:drop-shadow(0 0 12px rgba(255,95,162,.95));
+    animation:riseHeart linear forwards;
+    will-change:transform,opacity;
+  }
+  @keyframes riseHeart{
+    0%  {transform:translate3d(0,0,0) scale(.4) rotate(0deg);opacity:0}
+    12% {opacity:1}
+    100%{transform:translate3d(var(--dx),-105vh,0) scale(1.1) rotate(var(--rot));opacity:0}
+  }
+
+  /* ============ الظهور عند التمرير ============ */
+  .reveal{
+    opacity:0;
+    transform:translateY(60px) rotateX(-14deg) scale(.96);
+    transition:opacity 1s cubic-bezier(.2,.8,.2,1),
+               transform 1s cubic-bezier(.2,.8,.2,1);
+    transform-style:preserve-3d;
+  }
+  .reveal.show{opacity:1;transform:translateY(0) rotateX(0) scale(1)}
+
+  @media (max-width:600px){
+    .bf{width:52px;height:38px}
+    .hero{min-height:92vh}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.001s !important;animation-iteration-count:1 !important}
+  }
+</style>
+</head>
+<body>
+
+  <div class="bg-glow"></div>
+  <div class="stars"></div>
+  <div id="word-layer"></div>
+  <div id="butterfly-layer"></div>
+
+  <!-- ====== البداية ====== -->
+  <header class="hero">
+    <p class="kicker reveal">إلى من سكنت قلبي قبل أن تراها عيناي</p>
+
+    <div class="title-wrap">
+      <h1 class="title">رحمة</h1>
+    </div>
+
+    <p class="sub reveal">
+      أنتِ الرحمةُ التي أنزلها اللهُ على قلبي
+      <small>وما عرفتُ معنى الرحمةِ إلا في اسمك</small>
+    </p>
+
+    <div class="scroll-hint">⌄</div>
+  </header>
+
+  <main>
+
+    <!-- ====== الغزل ====== -->
+    <section>
+      <article class="poem-card reveal">
+        <p>
+          رَحمةٌ.. اسمُكِ دعاءٌ لم أُضِعْهُ يومًا<br>
+          كلّما ناديتُهُ هلَّت على قلبي السكينة<br>
+          <span>— يا رحمة، أنتِ أهدأ ما حدثَ لي —</span>
+        </p>
+      </article>
+
+      <article class="poem-card reveal">
+        <p>
+          عيناكِ بحرٌ وأنا الغريقُ بلا نجاة<br>
+          لكنَّ الغرقَ فيهِ أجملُ ما أُريد<br>
+          <span>— فاغرقي قلبي كما تشائين —</span>
+        </p>
+      </article>
+
+      <article class="poem-card reveal">
+        <p>
+          لو كُتِبَ الحُسنُ حرفًا حرفًا<br>
+          لَما وُجِدَ في الصفحاتِ سوى اسمِكِ<br>
+          <span>— رحمة.. وحدكِ تكتبين الجمال —</span>
+        </p>
+      </article>
+
+      <article class="poem-card reveal">
+        <p>
+          أنتِ البدايةُ في كلِّ نهاياتي<br>
+          والنهايةُ التي أرجوها في كلِّ بداية<br>
+          <span>— فكيف لا أُحبُّكِ وأنا لا أرى غيركِ؟ —</span>
+        </p>
+      </article>
+
+      <article class="poem-card reveal">
+        <p>
+          ضحكتُكِ شمسٌ تشرقُ في منتصفِ ليلٍ طويل<br>
+          وصوتُكِ مطرٌ يغسلُ كلَّ ما تعِبَ فيّ<br>
+          <span>— يا رحمة، بكِ تُصبحُ الأيامُ رحيمة —</span>
+        </p>
+      </article>
+    </section>
+
+    <!-- ====== المدح ====== -->
+    <section class="praise">
+      <h2 class="section-title reveal">لماذا أنتِ يا رحمة؟</h2>
+      <div class="cards">
+        <div class="card reveal">
+          <span class="icon">🌙</span>
+          <h3>حنانُكِ وطن</h3>
+          <p>كلما تعبَ العالمُ في صدري، رجعتُ إليكِ لأشعرَ بالأمان</p>
+        </div>
+        <div class="card reveal">
+          <span class="icon">🕊️</span>
+          <h3>صوتُكِ سكينة</h3>
+          <p>ما سمعتُ صوتَكِ مرةً إلا وسكنَ في قلبي كلُّ ضجيج</p>
+        </div>
+        <div class="card reveal">
+          <span class="icon">☀️</span>
+          <h3>ضحكتُكِ شمس</h3>
+          <p>تُضيءُ ما لا تستطيعُ كلُّ نجومِ السماءِ أن تُضيئه</p>
+        </div>
+        <div class="card reveal">
+          <span class="icon">💗</span>
+          <h3>قلبُكِ ملجأي</h3>
+          <p>فيهِ وجدتُ حضنًا لم تعرفْهُ روحي قبلَكِ يومًا</p>
+        </div>
+        <div class="card reveal">
+          <span class="icon">🌸</span>
+          <h3>اسمُكِ دعاء</h3>
+          <p>رحمة.. كأنّ اللهَ سمّاكِ قبل أن يخلقَ الرحمة</p>
+        </div>
+        <div class="card reveal">
+          <span class="icon">✨</span>
+          <h3>أنتِ اختياري</h3>
+          <p>ولو خُيِّرتُ ألفَ مرةٍ في هذا العالم، لاخترتُكِ ألفَ مرة</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== الخاتمة ====== -->
+    <section class="finale">
+      <h2 class="big-love reveal">أحبُّكِ يا رحمة</h2>
+      <p class="reveal">
+        أحبُّكِ حبًّا لا يُقاسُ بالكلمات<br>
+        ولا يَنتهي بانتهاءِ العمر<br>
+        لأنّكِ لستِ فصلًا من حياتي.. أنتِ الحياةُ كلُّها
+      </p>
+    </section>
+
+  </main>
+
+  <footer>صُنعت هذه الصفحة بكل الحبِّ ❤ لأجلكِ وحدكِ</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ========== 1) الفراشات ثلاثية الأبعاد ========== */
+  const layer = document.getElementById('butterfly-layer');
+  const isMobile = window.matchMedia('(max-width:600px)').matches;
+  const COUNT = isMobile ? 8 : 15;
+  let W = window.innerWidth, H = window.innerHeight;
+
+  const butterflies = [];
+
+  function makeButterfly(){
+    const el = document.createElement('div');
+    el.className = 'bf';
+
+    const hue = 315 + Math.random() * 55;         // وردي → بنفسجي
+    el.style.setProperty('--c1', `hsl(${hue} 100% 86%)`);
+    el.style.setProperty('--c2', `hsl(${hue} 95% 62%)`);
+    el.style.setProperty('--c3', `hsl(${hue} 85% 36%)`);
+
+    el.innerHTML =
+      '<div class="antenna a1"></div>' +
+      '<div class="antenna a2"></div>' +
+      '<div class="wing left"></div>' +
+      '<div class="wing right"></div>' +
+      '<div class="body"></div>';
+
+    const flap = (0.16 + Math.random() * 0.16).toFixed(2) + 's';
+    el.querySelectorAll('.wing').forEach(w => w.style.animationDuration = flap);
+
+    const s = 0.45 + Math.random() * 0.8;
+    el.style.width  = (70 * s) + 'px';
+    el.style.height = (50 * s) + 'px';
+
+    layer.appendChild(el);
+    return el;
+  }
+
+  class Butterfly {
+    constructor(){
+      this.el = makeButterfly();
+      this.reset(true);
+      this.speed = 0.35 + Math.random() * 1.0;
+      this.wob   = Math.random() * Math.PI * 2;
+    }
+    reset(initial){
+      this.x = Math.random() * W;
+      this.y = initial ? Math.random() * H : (Math.random() < .5 ? -80 : H + 80);
+      this.a = Math.random() * Math.PI * 2;
+      this.turn = (Math.random() - 0.5) * 0.035;
+    }
+    update(dt, t){
+      // انحراف ناعم عشوائي
+      this.a += (Math.random() - 0.5) * 0.05 * dt + this.turn * dt;
+
+      this.x += Math.cos(this.a) * this.speed * dt;
+      this.y += Math.sin(this.a) * this.speed * 0.75 * dt;
+      this.y += Math.sin(t / 620 + this.wob) * 0.45 * dt;   // رفرفة عمودية
+
+      // إعادة الالتفاف حول الشاشة
+      if (this.x < -120) this.x = W + 120;
+      if (this.x > W + 120) this.x = -120;
+      if (this.y < -120) this.y = H + 120;
+      if (this.y > H + 120) this.y = -120;
+
+      const deg = this.a * 180 / Math.PI;
+      this.el.style.transform =
+        `translate3d(${this.x.toFixed(1)}px, ${this.y.toFixed(1)}px, 0) rotate(${deg.toFixed(1)}deg)`;
+    }
+  }
+
+  for (let i = 0; i < COUNT; i++){
+    const b = new Butterfly();
+    b.x = Math.random() * W;
+    b.y = Math.random() * H;
+    butterflies.push(b);
+  }
+
+  let last = performance.now();
+  function loop(t){
+    const dt = Math.min(34, t - last) / 16.67;
+    last = t;
+    for (let i = 0; i < butterflies.length; i++) butterflies[i].update(dt, t);
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+
+  window.addEventListener('resize', () => {
+    W = window.innerWidth; H = window.innerHeight;
+  });
+
+  /* ========== 2) الكلمات الطائرة ثلاثية الأبعاد ========== */
+  const words = [
+    'رحمة', 'حبيبتي', 'عمري', 'قلبي', 'روحي', 'نور عيني',
+    'حياتي', 'أحبكِ', 'يا رحمة', 'سعادتي', 'دنيتي', 'أملي',
+    'يا أجمل ما حدث لي', 'أنتِ كل شيء', 'يا نبض القلب'
+  ];
+
+  const wordLayer = document.getElementById('word-layer');
+  const wordCount = isMobile ? 8 : 13;
+
+  for (let i = 0; i < wordCount; i++){
+    const w = document.createElement('div');
+    w.className = 'word';
+    w.textContent = words[i % words.length];
+
+    w.style.left = (5 + Math.random() * 78) + '%';
+    w.style.top  = (5 + Math.random() * 82) + '%';
+    w.style.fontSize = (0.9 + Math.random() * 1.6).toFixed(2) + 'rem';
+    w.style.animationDelay = (-Math.random() * 14).toFixed(2) + 's';
+    w.style.animationDuration = (11 + Math.random() * 9).toFixed(1) + 's';
+
+    wordLayer.appendChild(w);
+  }
+
+  /* ========== 3) القلوب المتطايرة ========== */
+  const heartGlyphs = ['❤', '💖', '💗', '💕', '🌸', '✦'];
+
+  function spawnHeart(){
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.textContent = heartGlyphs[Math.floor(Math.random() * heartGlyphs.length)];
+
+    h.style.left = (Math.random() * 100) + 'vw';
+    h.style.fontSize = (10 + Math.random() * 22) + 'px';
+    h.style.setProperty('--dx', ((Math.random() - 0.5) * 220).toFixed(0) + 'px');
+    h.style.setProperty('--rot', ((Math.random() - 0.5) * 180).toFixed(0) + 'deg');
+
+    const dur = 7 + Math.random() * 7;
+    h.style.animationDuration = dur + 's';
+
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), dur * 1000 + 400);
+  }
+
+  setInterval(() => { if (!document.hidden) spawnHeart(); }, 900);
+  for (let i = 0; i < 6; i++) setTimeout(spawnHeart, i * 400);
+
+  /* ========== 4) الظهور عند التمرير ========== */
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting){
+        e.target.classList.add('show');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+
+  revealEls.forEach((el, i) => {
+    el.style.transitionDelay = (i % 4) * 0.09 + 's';
+    io.observe(el);
+  });
+
+  /* ========== 5) البارالاكس بالماوس ========== */
+  const root = document.documentElement;
+  let rafId = null;
+
+  window.addEventListener('mousemove', (e) => {
+    if (rafId) return;
+    rafId = requestAnimationFrame(() => {
+      const x = (e.clientX / window.innerWidth  - 0.5);
+      const y = (e.clientY / window.innerHeight - 0.5);
+      root.style.setProperty('--mx', (x * 26).toFixed(1) + 'px');
+      root.style.setProperty('--my', (y * 20).toFixed(1) + 'px');
+      rafId = null;
+    });
+  }, { passive: true });
+
+  /* ========== 6) لمس بسيط للجوال ========== */
+  window.addEventListener('deviceorientation', (e) => {
+    if (e.gamma == null) return;
+    const x = Math.max(-1, Math.min(1, e.gamma / 45));
+    const y = Math.max(-1, Math.min(1, (e.beta - 45) / 45));
+    root.style.setProperty('--mx', (x * 22).toFixed(1) + 'px');
+    root.style.setProperty('--my', (y * 18).toFixed(1) + 'px');
+  }, { passive: true });
+
+})();
+</script>
+</body>
+</html>
